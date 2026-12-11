@@ -1,0 +1,17 @@
+{
+  "name": "Panshi Quant",
+  "short_name": "Panshi Quant",
+  "description": "MT5 strategy research for the gold market",
+  "start_url": "/en/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171a1d",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/panshi-mark-v2.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
