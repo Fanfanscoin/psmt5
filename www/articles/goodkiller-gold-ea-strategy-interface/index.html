@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f2efeb" name="theme-color"/>
+<meta content="依据 GoodKiller NOVA 3.03 中英文源码，解释黄金 MT5 EA 的云端 EMA 首仓、局部网格补仓、篮子退出和界面显示边界。" name="description"/>
+<meta content="磐石量化研究团队" name="author"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
+<link href="https://www.psmt5.com/articles/goodkiller-gold-ea-strategy-interface/" rel="canonical"/>
+<link href="https://www.psmt5.com/panshi-mark-v2.png" rel="icon" type="image/png"/>
+<link href="https://www.psmt5.com/panshi-mark-v2.png" rel="apple-touch-icon"/>
+<link href="/rss.xml" rel="alternate" title="磐石量化文章" type="application/rss+xml"/>
+<link href="/sitemap.xml" rel="sitemap"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<title>GoodKiller 黄金 EA 3.03：首仓信号、网格风控与中英文界面 | Panshi Quant</title>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<meta content="磐石量化" property="og:site_name"/>
+<meta content="GoodKiller 黄金 EA 3.03：首仓信号、网格风控与中英文界面" property="og:title"/>
+<meta content="依据 GoodKiller NOVA 3.03 中英文源码，解释黄金 MT5 EA 的云端 EMA 首仓、局部网格补仓、篮子退出和界面显示边界。" property="og:description"/>
+<meta content="https://www.psmt5.com/articles/goodkiller-gold-ea-strategy-interface/" property="og:url"/>
+<meta content="https://www.psmt5.com/assets/goodkiller-ui-en-303.webp" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="GoodKiller 黄金 EA 3.03：首仓信号、网格风控与中英文界面" name="twitter:title"/>
+<meta content="依据 GoodKiller NOVA 3.03 中英文源码，解释黄金 MT5 EA 的云端 EMA 首仓、局部网格补仓、篮子退出和界面显示边界。" name="twitter:description"/>
+<meta content="https://www.psmt5.com/assets/goodkiller-ui-en-303.webp" name="twitter:image"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/style.css" rel="stylesheet"/>
+<link href="../../assets/motion.css" rel="stylesheet"/>
+<link href="../../assets/legacy.css" rel="stylesheet"/>
+<script defer="" src="../../assets/motion.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.psmt5.com/#organization", "name": "磐石量化", "alternateName": "Panshi Quant", "url": "https://www.psmt5.com/", "logo": "https://www.psmt5.com/panshi-mark-v2.png", "description": "磐石量化围绕黄金 XAUUSD 自动交易场景研究 MT5 策略：点金、观澜、御龙、逆龙。规则透明、风险先披露、不承诺收益。"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.psmt5.com/#website", "name": "磐石量化", "alternateName": "Panshi Quant", "url": "https://www.psmt5.com/", "inLanguage": "zh-CN", "publisher": {"@id": "https://www.psmt5.com/#organization"}}</script>
+<style>
+.lang-switch{display:inline-flex;align-items:center;min-height:36px;padding:5px 10px;border:1px solid currentColor;border-radius:4px;text-decoration:none;white-space:nowrap;font:600 12px/1.3 Arial,sans-serif}
+.main-nav .lang-switch{margin-left:8px}
+html[lang=en] .hero-title{font-size:clamp(34px,7vw,96px);overflow-wrap:anywhere}
+html[lang=en] .archive-banner{flex-wrap:wrap}html[lang=en] .archive-banner span{min-width:0;overflow-wrap:anywhere}html[lang=en] .archive-banner a{white-space:normal}
+html[lang=en] .table-scroll{display:block;max-width:100%;overflow-x:auto;contain:layout paint}html[lang=en] .table-scroll table{display:table;min-width:100%;width:max-content;overflow:visible}
+html[lang=en] .prose code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:820px){html[lang=en] .stats{grid-template-columns:repeat(2,minmax(0,1fr))}html[lang=en] .stat{min-width:0;padding:22px 12px 28px}html[lang=en] .stat-num{font-size:28px}html[lang=en] .stat-label{overflow-wrap:anywhere}}
+@media(max-width:760px){.main-nav .lang-switch{margin:8px 0}}
+</style>
+<link href="/assets/locales.css" rel="stylesheet"/>
+<link href="/assets/zos-content.css" rel="stylesheet"/><link href="/assets/zos-ads.css?v=telegram-20261202" rel="stylesheet"/>
+<script defer="" src="/assets/zos-ads-data.js?v=telegram-20261202"></script>
+<script defer="" src="/assets/zos-ads.js?v=telegram-20261202"></script>
+<link href="https://www.psmt5.com/articles/goodkiller-gold-ea-strategy-interface/" hreflang="zh-CN" rel="alternate"/><link href="https://www.psmt5.com/en/articles/goodkiller-gold-ea-strategy-interface/" hreflang="en" rel="alternate"/><link href="https://www.psmt5.com/zh-hant/articles/goodkiller-gold-ea-strategy-interface/" hreflang="zh-Hant" rel="alternate"/><link href="https://www.psmt5.com/ja/articles/goodkiller-gold-ea-strategy-interface/" hreflang="ja" rel="alternate"/><link href="https://www.psmt5.com/de/articles/goodkiller-gold-ea-strategy-interface/" hreflang="de" rel="alternate"/><link href="https://www.psmt5.com/pt-br/articles/goodkiller-gold-ea-strategy-interface/" hreflang="pt-BR" rel="alternate"/><link href="https://www.psmt5.com/es/articles/goodkiller-gold-ea-strategy-interface/" hreflang="es" rel="alternate"/><link href="https://www.psmt5.com/articles/goodkiller-gold-ea-strategy-interface/" hreflang="x-default" rel="alternate"/><link href="/assets/goodkiller-content.css" rel="stylesheet"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Panshi Quant", "item": "https://www.psmt5.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://www.psmt5.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "GoodKiller 黄金 EA 3.03：首仓信号、网格风控与中英文界面", "item": "https://www.psmt5.com/articles/goodkiller-gold-ea-strategy-interface/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GoodKiller 黄金 EA 3.03：首仓信号、网格风控与中英文界面", "description": "依据 GoodKiller NOVA 3.03 中英文源码，解释黄金 MT5 EA 的云端 EMA 首仓、局部网格补仓、篮子退出和界面显示边界。", "url": "https://www.psmt5.com/articles/goodkiller-gold-ea-strategy-interface/", "mainEntityOfPage": "https://www.psmt5.com/articles/goodkiller-gold-ea-strategy-interface/", "inLanguage": "zh-CN", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "image": "https://www.psmt5.com/assets/goodkiller-ui-en-303.webp", "author": {"@type": "Organization", "name": "Panshi Quant"}, "publisher": {"@id": "https://www.psmt5.com/#organization"}}</script></head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../../"><span class="brand-seal"><img alt="磐石" src="../../assets/panshi-mark-v2.png"/></span>
+<span><span class="brand-name">磐石量化</span><br/><span class="brand-sub">Panshi Quant · Research Ledger</span></span></a>
+<nav class="main-nav" id="mainNav"><a class="" href="../../products/"><span class="n">01</span>产品</a><a class="ea-nav" href="/ea-directory/">EA资料库</a><a class="trial-nav" href="/free-trial/"><span class="n">✦</span>免费试用</a><a class="" href="../../download/"><span class="n">02</span>下载</a><a class="" href="../../research/"><span class="n">03</span>研究</a><a class="" href="../../about/"><span class="n">04</span>关于</a><a class="" href="../../contact/"><span class="n">05</span>联系</a><a class="lang-switch" href="/en/articles/goodkiller-gold-ea-strategy-interface/" lang="en" onclick="try{localStorage.setItem('psmt5-language','en')}catch(e){}">English</a></nav>
+<button class="nav-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">目录 +</button>
+</div></header>
+<aside aria-label="全系列 EA · 免费试用 7 天" class="zos-ad-top" data-locale="zh-CN" data-zos-ad-top=""><div class="wrap"><div class="zos-ad-top__panel"><div class="zos-ad-top__title"><p class="zos-ad-top__eyebrow">MT5 / XAUUSD / 7 DAYS</p><p class="zos-ad-top__headline" data-ad-title="">全系列 EA · 免费试用 7 天</p></div><div class="zos-ad-top__detail"><p data-ad-body="">发送「7 天试用 + EA 名称」至 @Fanfans555. 产品的信号、下单方式与仓位风险不同。每款先阅读详情，再决定是否开启试用。</p><div class="zos-ad-top__actions"><a class="zos-ad-top__copy" href="https://t.me/Fanfans555" rel="noopener noreferrer" target="_blank">打开 Telegram：@Fanfans555</a><a class="zos-ad-top__report" href="/free-trial/">查看可试用产品</a></div><p class="zos-ad-top__risk">历史记录不代表未来收益；杠杆交易可能损失全部资金。</p><p aria-live="polite" class="zos-ad-status" role="status"></p></div></div></div></aside>
+<main><section class="page-head"><div class="wrap"><div class="kicker">GoodKiller / 黄金 EA / MT5</div><h1>GoodKiller 黄金 EA 3.03：首仓信号、网格风控与中英文界面</h1><p class="gk-lead">GoodKiller NOVA 3.03 将首仓方向判断与本地仓位管理分开。本文按 2026 年 12 月 2 日冻结的中英文源码梳理运行方式，并展示经遮盖的界面验收图。</p><p class="zos-page__meta">更新：2026-12-02</p></div></section><article class="sec zos-page gk-page"><div class="wrap"><div class="zos-page__content"><section><h2>GoodKiller 何时决定第一笔黄金订单方向？</h2><p>在线版以所选周期前一根已收盘 K 线的开盘价和收盘价相对 EMA 的位置判断方向：两价均严格高于 EMA 为买入，均低于为卖出，跨越或触及 EMA 时不产生首仓方向。云端只计算这部分；首仓还需要与当前账户、参数和 K 线绑定的短时有效签名。界面截图显示 M15 和 EMA 5 的示例配置，不代表所有账户必须使用这一组参数。</p></section><section><h2>首仓之后，GoodKiller 怎样加仓？</h2><p>已有方向的篮子由本地管理。源码在新 K 线决策时检查不利价格变化与最新一层浮亏，满足条件才尝试同向加仓；下一层手数按配置的步进递增，并受单笔和总持仓上限约束。因此它属于带递增敞口的网格策略，连续单边行情可能迅速放大浮亏与保证金压力。</p></section><section><h2>篮子止盈和止损如何触发？</h2><p>篮子止盈按本 EA 当前品种与 Magic 的仓量和设定的每 0.01 手目标计算；代码中的触发利润使用当前持仓的 POSITION_PROFIT。篮子止损可按固定账户货币金额或余额百分比设置，触发后优先执行出清并暂阻新单。面板里的历史已平仓净额另按成交记录归集费用，两种数字的口径不能混同；止损也无法保证在跳空或拒单时按设定值成交。</p></section><section><h2>NOVA 中英文界面能核对哪些信息？</h2><p>当前 3.03 界面显示策略状态、剩余授权、当前多空仓量与均价、下一笔手数、篮子目标与止损阈值，以及报价和 K 线倒计时；可收起面板并查看近 30 个券商日内可取得的平仓统计。下方两张图分别来自中文最终候选和同源码英文界面验收，均为模拟账户画面，账户标识及余额已遮盖，不是实盘收益证据。</p></section><div class="gk-gallery"><figure class="gk-figure"><a href="/assets/goodkiller-ui-zh-303.webp" rel="noopener" target="_blank"><img alt="GoodKiller NOVA 3.03 中文界面验收图（模拟账户；身份与余额已遮盖）" decoding="async" height="665" loading="lazy" src="/assets/goodkiller-ui-zh-303.webp" width="1540"/></a><figcaption>GoodKiller NOVA 3.03 中文界面验收图（模拟账户；身份与余额已遮盖）</figcaption></figure><figure class="gk-figure"><a href="/assets/goodkiller-ui-en-303.webp" rel="noopener" target="_blank"><img alt="GoodKiller NOVA 3.03 英文界面验收图（模拟账户；身份与余额已遮盖）" decoding="async" height="910" loading="lazy" src="/assets/goodkiller-ui-en-303.webp" width="1479"/></a><figcaption>GoodKiller NOVA 3.03 英文界面验收图（模拟账户；身份与余额已遮盖）</figcaption></figure></div><p class="gk-version-note">界面标题沿用“Gold killer v15 Pro”字样；3.03 是本次中英文客户端的交付版本号，两者不是同一种编号。</p><section><h2>断网、暂停或换版本时会发生什么？</h2><p>新的第一笔订单必须取得新鲜云端签名；断网或签名过期时不会启动新篮子。已验证并确认成交的旧篮子可按既有方向在本地继续补仓及退出，但仍依赖终端、EA 和交易连接正常运行。界面的“暂停新增”保留本地退出管理。切换中英文版本应等篮子完全平仓，避免两套 EA 同时管理相同品种与 Magic。</p></section><section><h2>试用前要核对什么？</h2><p>在线版面向 MT5 对冲账户；同一账号加券商服务器共用连续 7 天试用，重装或换语言不会重置。先在模拟账户核对品种规格、最小手数、保证金、点差、许可和 WebRequest 连通性，再按可承受损失设置总仓位与篮子止损。网格和递增手数可能导致大额损失，功能验收及单张盈利截图都不能推导未来收益。</p></section><p class="zos-page__note">来源边界：策略描述依据 2026-12-02 中英文 3.03 冻结源码和验收说明；界面图为开发验收画面。历史截图由用户提供，不等同于可审计的实盘报告。</p><div class="gk-cta"><strong>GoodKiller · MT5</strong><p>咨询 GoodKiller 试用：在 Telegram 搜索 @Fanfans555；发送“GoodKiller 试用”。先在模拟账户核对风险。</p></div><nav aria-label="GoodKiller" class="zos-page__links"><a href="/articles/goodkiller-mt5-trading-history-2026/">核对交易截图</a><a href="/products/">返回产品中心</a></nav></div></div></article></main><footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-brand">磐石量化<small>XAUUSD · MT5 EA Research</small></div></div>
+<div class="foot-col"><h4>主打策略</h4>
+<a href="../../products/dianjin/">磐石·点金</a>
+<a href="../../products/guanlan/">磐石·观澜</a>
+<a href="../../products/yulong/">磐石·御龙</a>
+<a href="../../products/nilong/">磐石·逆龙</a></div>
+<div class="foot-col"><h4>资源</h4>
+<a href="../../download/">下载中心</a>
+<a href="../../research/">研究中心</a>
+<a href="../../articles/">知识文章</a>
+<a href="../../risk/">风险披露</a></div>
+<div class="foot-col"><h4>公司</h4>
+<a href="../../about/">关于磐石</a>
+<a href="../../contact/">联系咨询</a></div>
+</div>
+<div class="foot-base"><span>© 2026 磐石量化 · 先定义边界，再讨论表现</span>
+<span>本站内容不构成投资建议 · 回测与模拟结果不代表未来表现</span></div>
+</div></footer><nav aria-label="Languages" class="locale-footer"><div class="wrap"><a aria-current="page" href="/articles/goodkiller-gold-ea-strategy-interface/" lang="zh-CN">简体中文</a> <a href="/en/articles/goodkiller-gold-ea-strategy-interface/" lang="en">English</a> <a href="/zh-hant/articles/goodkiller-gold-ea-strategy-interface/" lang="zh-Hant">繁體中文</a> <a href="/ja/articles/goodkiller-gold-ea-strategy-interface/" lang="ja">日本語</a> <a href="/de/articles/goodkiller-gold-ea-strategy-interface/" lang="de">Deutsch</a> <a href="/pt-br/articles/goodkiller-gold-ea-strategy-interface/" lang="pt-BR">Português (Brasil)</a> <a href="/es/articles/goodkiller-gold-ea-strategy-interface/" lang="es">Español</a></div></nav>
+<div class="ticker"><div class="ticker-inner"><span class="up" id="tickMode">CONNECTING · 行情连接中</span><span data-dec="2" data-sym="XAU">XAUUSD <b>--</b> <i></i></span><span data-dec="3" data-sym="XAG">XAGUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="EURUSD">EURUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="GBPUSD">GBPUSD <b>--</b> <i></i></span><span data-dec="2" data-sym="USDJPY">USDJPY <b>--</b> <i></i></span><span data-dec="1" data-sym="BTC">BTCUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="ETH">ETHUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="SOL">SOLUSDT <b>--</b> <i></i></span><span class="up" id="tickMode">CONNECTING · 行情连接中</span><span data-dec="2" data-sym="XAU">XAUUSD <b>--</b> <i></i></span><span data-dec="3" data-sym="XAG">XAGUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="EURUSD">EURUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="GBPUSD">GBPUSD <b>--</b> <i></i></span><span data-dec="2" data-sym="USDJPY">USDJPY <b>--</b> <i></i></span><span data-dec="1" data-sym="BTC">BTCUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="ETH">ETHUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="SOL">SOLUSDT <b>--</b> <i></i></span></div><span id="tickClock" style="padding:0 12px 0 2px"></span><span style="padding:0 14px 0 2px">PSMT5<span class="cursor"></span></span></div>
+<aside aria-label="全系列 EA · 免费试用 7 天" class="zos-ad-float" data-zos-ad-float="" hidden=""><div class="zos-ad-float__inner"><strong class="zos-ad-float__name">EA · 7 DAYS</strong><span class="zos-ad-float__message" data-ad-short="">先试 7 天， 再决定用哪款 EA。</span><a class="zos-ad-float__copy" href="https://t.me/Fanfans555" rel="noopener noreferrer" target="_blank">Telegram</a><a class="zos-ad-float__report" href="/free-trial/">查看可试用产品</a><button aria-label="关闭试用广告" class="zos-ad-float__close" data-ad-close="" type="button">×</button></div><p aria-live="polite" class="zos-ad-status" role="status"></p></aside>
+</body></html>

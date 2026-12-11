@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f2efeb" name="theme-color"/>
+<meta content="保存 EA 参数与测试器环境，避免只凭一张回测截图比较结果。" name="description"/>
+<meta content="磐石量化研究团队" name="author"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
+<link href="https://www.psmt5.com/articles/mt5-ea-set-file-reproducible-test/" rel="canonical"/>
+<link href="https://www.psmt5.com/panshi-mark-v2.png" rel="icon" type="image/png"/>
+<link href="https://www.psmt5.com/panshi-mark-v2.png" rel="apple-touch-icon"/>
+<link href="/rss.xml" rel="alternate" title="磐石量化文章" type="application/rss+xml"/>
+<link href="/sitemap.xml" rel="sitemap"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<title>MT5 黄金 EA 的 .set 参数文件怎样用于可复现回测？ | Panshi Quant</title>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<meta content="磐石量化" property="og:site_name"/>
+<meta content="MT5 黄金 EA 的 .set 参数文件怎样用于可复现回测？" property="og:title"/>
+<meta content="保存 EA 参数与测试器环境，避免只凭一张回测截图比较结果。" property="og:description"/>
+<meta content="https://www.psmt5.com/articles/mt5-ea-set-file-reproducible-test/" property="og:url"/>
+<meta content="https://www.psmt5.com/og-default.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="MT5 黄金 EA 的 .set 参数文件怎样用于可复现回测？" name="twitter:title"/>
+<meta content="保存 EA 参数与测试器环境，避免只凭一张回测截图比较结果。" name="twitter:description"/>
+<meta content="https://www.psmt5.com/og-default.jpg" name="twitter:image"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/style.css" rel="stylesheet"/>
+<link href="../../assets/motion.css" rel="stylesheet"/>
+<link href="../../assets/legacy.css" rel="stylesheet"/>
+<script defer="" src="../../assets/motion.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.psmt5.com/#organization", "name": "磐石量化", "alternateName": "Panshi Quant", "url": "https://www.psmt5.com/", "logo": "https://www.psmt5.com/panshi-mark-v2.png", "description": "磐石量化围绕黄金 XAUUSD 自动交易场景研究 MT5 策略：点金、观澜、御龙、逆龙。规则透明、风险先披露、不承诺收益。"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.psmt5.com/#website", "name": "磐石量化", "alternateName": "Panshi Quant", "url": "https://www.psmt5.com/", "inLanguage": "zh-CN", "publisher": {"@id": "https://www.psmt5.com/#organization"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.psmt5.com/"}, {"@type": "ListItem", "position": 2, "name": "知识文章", "item": "https://www.psmt5.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "MT5 黄金 EA 的 .set 参数文件怎样用于可复现回测？", "item": "https://www.psmt5.com/articles/mt5-ea-set-file-reproducible-test/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MT5 黄金 EA 的 .set 参数文件怎样用于可复现回测？", "description": "保存 EA 参数与测试器环境，避免只凭一张回测截图比较结果。", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-CN", "mainEntityOfPage": "https://www.psmt5.com/articles/mt5-ea-set-file-reproducible-test/", "author": {"@id": "https://www.psmt5.com/#organization"}, "publisher": {"@id": "https://www.psmt5.com/#organization"}, "name": "MT5 黄金 EA 的 .set 参数文件怎样用于可复现回测？", "url": "https://www.psmt5.com/articles/mt5-ea-set-file-reproducible-test/"}</script>
+<style>
+.lang-switch{display:inline-flex;align-items:center;min-height:36px;padding:5px 10px;border:1px solid currentColor;border-radius:4px;text-decoration:none;white-space:nowrap;font:600 12px/1.3 Arial,sans-serif}
+.main-nav .lang-switch{margin-left:8px}
+html[lang=en] .hero-title{font-size:clamp(34px,7vw,96px);overflow-wrap:anywhere}
+html[lang=en] .archive-banner{flex-wrap:wrap}html[lang=en] .archive-banner span{min-width:0;overflow-wrap:anywhere}html[lang=en] .archive-banner a{white-space:normal}
+html[lang=en] .table-scroll{display:block;max-width:100%;overflow-x:auto;contain:layout paint}html[lang=en] .table-scroll table{display:table;min-width:100%;width:max-content;overflow:visible}
+html[lang=en] .prose code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:820px){html[lang=en] .stats{grid-template-columns:repeat(2,minmax(0,1fr))}html[lang=en] .stat{min-width:0;padding:22px 12px 28px}html[lang=en] .stat-num{font-size:28px}html[lang=en] .stat-label{overflow-wrap:anywhere}}
+@media(max-width:760px){.main-nav .lang-switch{margin:8px 0}}
+</style>
+<link href="/assets/locales.css" rel="stylesheet"/>
+
+
+
+
+<link href="/assets/zos-ads.css?v=telegram-20261202" rel="stylesheet"/>
+<script defer="" src="/assets/zos-ads-data.js?v=telegram-20261202"></script>
+<script defer="" src="/assets/zos-ads.js?v=telegram-20261202"></script>
+<link href="https://www.psmt5.com/articles/mt5-ea-set-file-reproducible-test/" hreflang="zh-CN" rel="alternate"/><link href="https://www.psmt5.com/en/articles/mt5-ea-set-file-reproducible-test/" hreflang="en" rel="alternate"/><link href="https://www.psmt5.com/zh-hant/articles/mt5-ea-set-file-reproducible-test/" hreflang="zh-Hant" rel="alternate"/><link href="https://www.psmt5.com/ja/articles/mt5-ea-set-file-reproducible-test/" hreflang="ja" rel="alternate"/><link href="https://www.psmt5.com/de/articles/mt5-ea-set-file-reproducible-test/" hreflang="de" rel="alternate"/><link href="https://www.psmt5.com/pt-br/articles/mt5-ea-set-file-reproducible-test/" hreflang="pt-BR" rel="alternate"/><link href="https://www.psmt5.com/es/articles/mt5-ea-set-file-reproducible-test/" hreflang="es" rel="alternate"/><link href="https://www.psmt5.com/articles/mt5-ea-set-file-reproducible-test/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../../"><span class="brand-seal"><img alt="磐石" src="../../assets/panshi-mark-v2.png"/></span>
+<span><span class="brand-name">磐石量化</span><br/><span class="brand-sub">Panshi Quant · Research Ledger</span></span></a>
+<nav class="main-nav" id="mainNav"><a class="" href="../../products/"><span class="n">01</span>产品</a><a class="ea-nav" href="/ea-directory/">EA资料库</a><a class="trial-nav" href="/free-trial/"><span class="n">✦</span>免费试用</a><a class="" href="../../download/"><span class="n">02</span>下载</a><a class="" href="../../research/"><span class="n">03</span>研究</a><a class="" href="../../about/"><span class="n">04</span>关于</a><a class="" href="../../contact/"><span class="n">05</span>联系</a><a class="lang-switch" href="/en/articles/mt5-ea-set-file-reproducible-test/" lang="en" onclick="try{localStorage.setItem('psmt5-language','en')}catch(e){}">English</a></nav>
+<button class="nav-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">目录 +</button>
+</div></header>
+<aside aria-label="全系列 EA · 免费试用 7 天" class="zos-ad-top" data-locale="zh-CN" data-zos-ad-top=""><div class="wrap"><div class="zos-ad-top__panel"><div class="zos-ad-top__title"><p class="zos-ad-top__eyebrow">MT5 / XAUUSD / 7 DAYS</p><p class="zos-ad-top__headline" data-ad-title="">全系列 EA · 免费试用 7 天</p></div><div class="zos-ad-top__detail"><p data-ad-body="">发送「7 天试用 + EA 名称」至 @Fanfans555. 产品的信号、下单方式与仓位风险不同。每款先阅读详情，再决定是否开启试用。</p><div class="zos-ad-top__actions"><a class="zos-ad-top__copy" href="https://t.me/Fanfans555" rel="noopener noreferrer" target="_blank">打开 Telegram：@Fanfans555</a><a class="zos-ad-top__report" href="/free-trial/">查看可试用产品</a></div><p class="zos-ad-top__risk">历史记录不代表未来收益；杠杆交易可能损失全部资金。</p><p aria-live="polite" class="zos-ad-status" role="status"></p></div></div></div></aside>
+<main><section class="page-head"><div class="wrap"><div class="kicker">Panshi Quant / GUIDE</div>
+<h1 style="overflow-wrap:anywhere">MT5 黄金 EA 的 .set 参数文件怎样用于可复现回测？</h1><p class="lead">同一款黄金 EA 即使用相同 .set 参数文件，测试结果也可能因历史数据、完整品种代码、账户币种、杠杆、点差和测试模式不同而变化。参数文件只保存输入值；要让别人复查回测，还需记录测试器设置、EA 版本与数据区间。</p><p class="locale-meta">2026-12-04</p></div></section>
+<section class="sec"><div class="wrap"><article class="prose">
+<section><h2>.set 文件保存了什么？</h2><p>在 MT5 策略测试器的输入参数页，可以保存并重新载入 EA 输入值。文件能减少手工输入错误，却不能证明文件来自开发者，也不包含完整的报价历史、券商合约规格或交易服务器环境。发布测试结果时应附参数文件的版本或校验值。</p></section><section><h2>怎样记录一次黄金 EA 测试？</h2><p>固定 EA 文件版本、账户类型、账户币种、完整 XAUUSD 品种名、测试起止日、周期、初始资金、杠杆和建模模式。若使用优化得到的参数，要写明训练区间与未参与优化的验证区间。把这些条件与 .set 文件一同存档。</p></section><section><h2>为什么换一个券商结果会变？</h2><p>XAUUSD 的合约大小、最小手数、报价位数、交易时段和执行成本由券商环境决定。即使参数数值完全相同，资金占用、止损点值和成交价格也可能不同。先在目标账户核对品种规格，再比较结果。</p></section><section><h2>复查时先比哪些数字？</h2><p>先确认交易笔数、成交时间、方向和手数能否大致对应；再看利润、最大权益回撤、成本以及未平仓结束状态。若交易序列从第一笔就分叉，优先检查数据与设置，不要只比较最终净利。</p></section><section><h2>磐石产品试用如何留档？</h2><p>试用前记录实际交付版本与来源，保存参数及账户环境，并从模拟账户开始。磐石自有 EA 可联系官方申请七天试用；第三方目录产品不在该试用范围。本文是测试复查方法，不暗示任何 EA 的收益。</p></section><h2>资料来源</h2><p><a href="https://www.metatrader5.com/en/terminal/help/algotrading/testing" rel="noopener noreferrer">MetaQuotes：MT5 策略测试</a></p>
+<div class="locale-note"><p>回测重现不等于实盘表现；杠杆和自动交易可能造成重大亏损。</p></div>
+<p><a href="/articles/how-to-read-mt5-backtest/">MT5 回测指南</a> <a href="/articles/ea-lot-margin-exposure/">EA 仓位与保证金</a></p></article></div></section></main><footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-brand">磐石量化<small>XAUUSD · MT5 EA Research</small></div></div>
+<div class="foot-col"><h4>主打策略</h4>
+<a href="../../products/dianjin/">磐石·点金</a>
+<a href="../../products/guanlan/">磐石·观澜</a>
+<a href="../../products/yulong/">磐石·御龙</a>
+<a href="../../products/nilong/">磐石·逆龙</a></div>
+<div class="foot-col"><h4>资源</h4>
+<a href="../../download/">下载中心</a>
+<a href="../../research/">研究中心</a>
+<a href="../../articles/">知识文章</a>
+<a href="../../risk/">风险披露</a></div>
+<div class="foot-col"><h4>公司</h4>
+<a href="../../about/">关于磐石</a>
+<a href="../../contact/">联系咨询</a></div>
+</div>
+<div class="foot-base"><span>© 2026 磐石量化 · 先定义边界，再讨论表现</span>
+<span>本站内容不构成投资建议 · 回测与模拟结果不代表未来表现</span></div>
+</div></footer><nav aria-label="Languages" class="locale-footer"><div class="wrap"><a aria-current="page" href="/articles/mt5-ea-set-file-reproducible-test/" lang="zh-CN">简体中文</a> <a href="/en/articles/mt5-ea-set-file-reproducible-test/" lang="en">English</a> <a href="/zh-hant/articles/mt5-ea-set-file-reproducible-test/" lang="zh-Hant">繁體中文</a> <a href="/ja/articles/mt5-ea-set-file-reproducible-test/" lang="ja">日本語</a> <a href="/de/articles/mt5-ea-set-file-reproducible-test/" lang="de">Deutsch</a> <a href="/pt-br/articles/mt5-ea-set-file-reproducible-test/" lang="pt-BR">Português (Brasil)</a> <a href="/es/articles/mt5-ea-set-file-reproducible-test/" lang="es">Español</a></div></nav>
+<div class="ticker"><div class="ticker-inner"><span class="up" id="tickMode">CONNECTING · 行情连接中</span><span data-dec="2" data-sym="XAU">XAUUSD <b>--</b> <i></i></span><span data-dec="3" data-sym="XAG">XAGUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="EURUSD">EURUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="GBPUSD">GBPUSD <b>--</b> <i></i></span><span data-dec="2" data-sym="USDJPY">USDJPY <b>--</b> <i></i></span><span data-dec="1" data-sym="BTC">BTCUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="ETH">ETHUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="SOL">SOLUSDT <b>--</b> <i></i></span><span class="up" id="tickMode">CONNECTING · 行情连接中</span><span data-dec="2" data-sym="XAU">XAUUSD <b>--</b> <i></i></span><span data-dec="3" data-sym="XAG">XAGUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="EURUSD">EURUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="GBPUSD">GBPUSD <b>--</b> <i></i></span><span data-dec="2" data-sym="USDJPY">USDJPY <b>--</b> <i></i></span><span data-dec="1" data-sym="BTC">BTCUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="ETH">ETHUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="SOL">SOLUSDT <b>--</b> <i></i></span></div><span id="tickClock" style="padding:0 12px 0 2px"></span><span style="padding:0 14px 0 2px">PSMT5<span class="cursor"></span></span></div>
+<aside aria-label="全系列 EA · 免费试用 7 天" class="zos-ad-float" data-zos-ad-float="" hidden=""><div class="zos-ad-float__inner"><strong class="zos-ad-float__name">EA · 7 DAYS</strong><span class="zos-ad-float__message" data-ad-short="">先试 7 天， 再决定用哪款 EA。</span><a class="zos-ad-float__copy" href="https://t.me/Fanfans555" rel="noopener noreferrer" target="_blank">Telegram</a><a class="zos-ad-float__report" href="/free-trial/">查看可试用产品</a><button aria-label="关闭试用广告" class="zos-ad-float__close" data-ad-close="" type="button">×</button></div><p aria-live="polite" class="zos-ad-status" role="status"></p></aside>
+</body></html>

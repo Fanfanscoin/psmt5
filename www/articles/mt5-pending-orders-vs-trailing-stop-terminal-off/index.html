@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f2efeb" name="theme-color"/>
+<meta content="区分交易服务器上的挂单、止损止盈与终端内运行的追踪逻辑。" name="description"/>
+<meta content="磐石量化研究团队" name="author"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
+<link href="https://www.psmt5.com/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" rel="canonical"/>
+<link href="https://www.psmt5.com/panshi-mark-v2.png" rel="icon" type="image/png"/>
+<link href="https://www.psmt5.com/panshi-mark-v2.png" rel="apple-touch-icon"/>
+<link href="/rss.xml" rel="alternate" title="磐石量化文章" type="application/rss+xml"/>
+<link href="/sitemap.xml" rel="sitemap"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<title>关闭 MT5 或移除黄金 EA 后，挂单和移动止损还会执行吗？ | Panshi Quant</title>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<meta content="磐石量化" property="og:site_name"/>
+<meta content="关闭 MT5 或移除黄金 EA 后，挂单和移动止损还会执行吗？" property="og:title"/>
+<meta content="区分交易服务器上的挂单、止损止盈与终端内运行的追踪逻辑。" property="og:description"/>
+<meta content="https://www.psmt5.com/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" property="og:url"/>
+<meta content="https://www.psmt5.com/og-default.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="关闭 MT5 或移除黄金 EA 后，挂单和移动止损还会执行吗？" name="twitter:title"/>
+<meta content="区分交易服务器上的挂单、止损止盈与终端内运行的追踪逻辑。" name="twitter:description"/>
+<meta content="https://www.psmt5.com/og-default.jpg" name="twitter:image"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/style.css" rel="stylesheet"/>
+<link href="../../assets/motion.css" rel="stylesheet"/>
+<link href="../../assets/legacy.css" rel="stylesheet"/>
+<script defer="" src="../../assets/motion.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.psmt5.com/#organization", "name": "磐石量化", "alternateName": "Panshi Quant", "url": "https://www.psmt5.com/", "logo": "https://www.psmt5.com/panshi-mark-v2.png", "description": "磐石量化围绕黄金 XAUUSD 自动交易场景研究 MT5 策略：点金、观澜、御龙、逆龙。规则透明、风险先披露、不承诺收益。"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.psmt5.com/#website", "name": "磐石量化", "alternateName": "Panshi Quant", "url": "https://www.psmt5.com/", "inLanguage": "zh-CN", "publisher": {"@id": "https://www.psmt5.com/#organization"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.psmt5.com/"}, {"@type": "ListItem", "position": 2, "name": "知识文章", "item": "https://www.psmt5.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "关闭 MT5 或移除黄金 EA 后，挂单和移动止损还会执行吗？", "item": "https://www.psmt5.com/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "关闭 MT5 或移除黄金 EA 后，挂单和移动止损还会执行吗？", "description": "区分交易服务器上的挂单、止损止盈与终端内运行的追踪逻辑。", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "zh-CN", "mainEntityOfPage": "https://www.psmt5.com/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/", "author": {"@id": "https://www.psmt5.com/#organization"}, "publisher": {"@id": "https://www.psmt5.com/#organization"}, "name": "关闭 MT5 或移除黄金 EA 后，挂单和移动止损还会执行吗？", "url": "https://www.psmt5.com/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/"}</script>
+<style>
+.lang-switch{display:inline-flex;align-items:center;min-height:36px;padding:5px 10px;border:1px solid currentColor;border-radius:4px;text-decoration:none;white-space:nowrap;font:600 12px/1.3 Arial,sans-serif}
+.main-nav .lang-switch{margin-left:8px}
+html[lang=en] .hero-title{font-size:clamp(34px,7vw,96px);overflow-wrap:anywhere}
+html[lang=en] .archive-banner{flex-wrap:wrap}html[lang=en] .archive-banner span{min-width:0;overflow-wrap:anywhere}html[lang=en] .archive-banner a{white-space:normal}
+html[lang=en] .table-scroll{display:block;max-width:100%;overflow-x:auto;contain:layout paint}html[lang=en] .table-scroll table{display:table;min-width:100%;width:max-content;overflow:visible}
+html[lang=en] .prose code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:820px){html[lang=en] .stats{grid-template-columns:repeat(2,minmax(0,1fr))}html[lang=en] .stat{min-width:0;padding:22px 12px 28px}html[lang=en] .stat-num{font-size:28px}html[lang=en] .stat-label{overflow-wrap:anywhere}}
+@media(max-width:760px){.main-nav .lang-switch{margin:8px 0}}
+</style>
+<link href="/assets/locales.css" rel="stylesheet"/>
+
+
+
+
+<link href="/assets/zos-ads.css?v=telegram-20261202" rel="stylesheet"/>
+<script defer="" src="/assets/zos-ads-data.js?v=telegram-20261202"></script>
+<script defer="" src="/assets/zos-ads.js?v=telegram-20261202"></script>
+<link href="https://www.psmt5.com/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" hreflang="zh-CN" rel="alternate"/><link href="https://www.psmt5.com/en/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" hreflang="en" rel="alternate"/><link href="https://www.psmt5.com/zh-hant/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" hreflang="zh-Hant" rel="alternate"/><link href="https://www.psmt5.com/ja/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" hreflang="ja" rel="alternate"/><link href="https://www.psmt5.com/de/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" hreflang="de" rel="alternate"/><link href="https://www.psmt5.com/pt-br/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" hreflang="pt-BR" rel="alternate"/><link href="https://www.psmt5.com/es/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" hreflang="es" rel="alternate"/><link href="https://www.psmt5.com/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../../"><span class="brand-seal"><img alt="磐石" src="../../assets/panshi-mark-v2.png"/></span>
+<span><span class="brand-name">磐石量化</span><br/><span class="brand-sub">Panshi Quant · Research Ledger</span></span></a>
+<nav class="main-nav" id="mainNav"><a class="" href="../../products/"><span class="n">01</span>产品</a><a class="ea-nav" href="/ea-directory/">EA资料库</a><a class="trial-nav" href="/free-trial/"><span class="n">✦</span>免费试用</a><a class="" href="../../download/"><span class="n">02</span>下载</a><a class="" href="../../research/"><span class="n">03</span>研究</a><a class="" href="../../about/"><span class="n">04</span>关于</a><a class="" href="../../contact/"><span class="n">05</span>联系</a><a class="lang-switch" href="/en/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" lang="en" onclick="try{localStorage.setItem('psmt5-language','en')}catch(e){}">English</a></nav>
+<button class="nav-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">目录 +</button>
+</div></header>
+<aside aria-label="全系列 EA · 免费试用 7 天" class="zos-ad-top" data-locale="zh-CN" data-zos-ad-top=""><div class="wrap"><div class="zos-ad-top__panel"><div class="zos-ad-top__title"><p class="zos-ad-top__eyebrow">MT5 / XAUUSD / 7 DAYS</p><p class="zos-ad-top__headline" data-ad-title="">全系列 EA · 免费试用 7 天</p></div><div class="zos-ad-top__detail"><p data-ad-body="">发送「7 天试用 + EA 名称」至 @Fanfans555. 产品的信号、下单方式与仓位风险不同。每款先阅读详情，再决定是否开启试用。</p><div class="zos-ad-top__actions"><a class="zos-ad-top__copy" href="https://t.me/Fanfans555" rel="noopener noreferrer" target="_blank">打开 Telegram：@Fanfans555</a><a class="zos-ad-top__report" href="/free-trial/">查看可试用产品</a></div><p class="zos-ad-top__risk">历史记录不代表未来收益；杠杆交易可能损失全部资金。</p><p aria-live="polite" class="zos-ad-status" role="status"></p></div></div></div></aside>
+<main><section class="page-head"><div class="wrap"><div class="kicker">Panshi Quant / GUIDE</div>
+<h1 style="overflow-wrap:anywhere">关闭 MT5 或移除黄金 EA 后，挂单和移动止损还会执行吗？</h1><p class="lead">已提交的 MT5 挂单由交易服务器保存，终端关闭后仍可能触发；已设置在服务器的止损和止盈也不依赖电脑持续开机。MetaTrader 的标准移动止损则在终端运行，终端不工作时不会继续追踪价格。EA 自己写的篮子止盈或风控逻辑也必须按实际版本核对。</p><p class="locale-meta">2026-12-10</p></div></section>
+<section class="sec"><div class="wrap"><article class="prose">
+<section><h2>关闭终端会自动撤销挂单吗？</h2><p>不会把它当作撤单操作。先在交易面板核对订单编号、价格、有效期和状态；不需要的挂单应明确删除并确认服务器响应。只是关闭程序或移除 EA，不能证明挂单已消失。</p></section><section><h2>标准止损止盈与移动止损有何不同？</h2><p>已送往服务器的 Stop Loss 和 Take Profit 由交易服务器处理；标准 Trailing Stop 需终端运行才会随价格调整。断线期间原有止损值可能保留，但不会继续被本地追踪逻辑更新。</p></section><section><h2>EA 自己的平仓规则怎么办？</h2><p>程序定义的篮子止盈、网格管理或动态止损，可能需要 EA 持续运行，也可能向服务器预先提交订单。不能从功能名称推断机制；要看交付版本、订单记录及在模拟账户的断线测试。</p></section><section><h2>VPS 会改变什么？</h2><p>虚拟终端若持续运行，EA 逻辑可以继续执行；但须确认该版本和设置已同步，并检查虚拟端日志。VPS 不会自动撤销已有挂单，也不替代服务器侧订单状态核对。</p></section><section><h2>停止七天试用前怎么检查？</h2><p>记录持仓、挂单和保护价，按产品说明停止 EA，并逐项确认想保留或取消的订单。磐石自有 EA 可试用七天；真实账户的每一步都应由账户持有人复核。</p></section><h2>资料来源</h2><p><a href="https://www.metatrader5.com/en/terminal/help/trading/general_concept" rel="noopener noreferrer">MetaTrader 5：交易基本原理</a></p>
+<div class="locale-note"><p>挂单仍可成交并扩大敞口；任何止损都不保证限定最终成交价或亏损额。</p></div>
+<p><a href="/articles/how-to-read-mt5-backtest/">MT5 回测指南</a> <a href="/articles/ea-lot-margin-exposure/">EA 仓位与保证金</a></p></article></div></section></main><footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-brand">磐石量化<small>XAUUSD · MT5 EA Research</small></div></div>
+<div class="foot-col"><h4>主打策略</h4>
+<a href="../../products/dianjin/">磐石·点金</a>
+<a href="../../products/guanlan/">磐石·观澜</a>
+<a href="../../products/yulong/">磐石·御龙</a>
+<a href="../../products/nilong/">磐石·逆龙</a></div>
+<div class="foot-col"><h4>资源</h4>
+<a href="../../download/">下载中心</a>
+<a href="../../research/">研究中心</a>
+<a href="../../articles/">知识文章</a>
+<a href="../../risk/">风险披露</a></div>
+<div class="foot-col"><h4>公司</h4>
+<a href="../../about/">关于磐石</a>
+<a href="../../contact/">联系咨询</a></div>
+</div>
+<div class="foot-base"><span>© 2026 磐石量化 · 先定义边界，再讨论表现</span>
+<span>本站内容不构成投资建议 · 回测与模拟结果不代表未来表现</span></div>
+</div></footer><nav aria-label="Languages" class="locale-footer"><div class="wrap"><a aria-current="page" href="/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" lang="zh-CN">简体中文</a> <a href="/en/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" lang="en">English</a> <a href="/zh-hant/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" lang="zh-Hant">繁體中文</a> <a href="/ja/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" lang="ja">日本語</a> <a href="/de/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" lang="de">Deutsch</a> <a href="/pt-br/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" lang="pt-BR">Português (Brasil)</a> <a href="/es/articles/mt5-pending-orders-vs-trailing-stop-terminal-off/" lang="es">Español</a></div></nav>
+<div class="ticker"><div class="ticker-inner"><span class="up" id="tickMode">CONNECTING · 行情连接中</span><span data-dec="2" data-sym="XAU">XAUUSD <b>--</b> <i></i></span><span data-dec="3" data-sym="XAG">XAGUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="EURUSD">EURUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="GBPUSD">GBPUSD <b>--</b> <i></i></span><span data-dec="2" data-sym="USDJPY">USDJPY <b>--</b> <i></i></span><span data-dec="1" data-sym="BTC">BTCUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="ETH">ETHUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="SOL">SOLUSDT <b>--</b> <i></i></span><span class="up" id="tickMode">CONNECTING · 行情连接中</span><span data-dec="2" data-sym="XAU">XAUUSD <b>--</b> <i></i></span><span data-dec="3" data-sym="XAG">XAGUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="EURUSD">EURUSD <b>--</b> <i></i></span><span data-dec="4" data-sym="GBPUSD">GBPUSD <b>--</b> <i></i></span><span data-dec="2" data-sym="USDJPY">USDJPY <b>--</b> <i></i></span><span data-dec="1" data-sym="BTC">BTCUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="ETH">ETHUSDT <b>--</b> <i></i></span><span data-dec="2" data-sym="SOL">SOLUSDT <b>--</b> <i></i></span></div><span id="tickClock" style="padding:0 12px 0 2px"></span><span style="padding:0 14px 0 2px">PSMT5<span class="cursor"></span></span></div>
+<aside aria-label="全系列 EA · 免费试用 7 天" class="zos-ad-float" data-zos-ad-float="" hidden=""><div class="zos-ad-float__inner"><strong class="zos-ad-float__name">EA · 7 DAYS</strong><span class="zos-ad-float__message" data-ad-short="">先试 7 天， 再决定用哪款 EA。</span><a class="zos-ad-float__copy" href="https://t.me/Fanfans555" rel="noopener noreferrer" target="_blank">Telegram</a><a class="zos-ad-float__report" href="/free-trial/">查看可试用产品</a><button aria-label="关闭试用广告" class="zos-ad-float__close" data-ad-close="" type="button">×</button></div><p aria-live="polite" class="zos-ad-status" role="status"></p></aside>
+</body></html>

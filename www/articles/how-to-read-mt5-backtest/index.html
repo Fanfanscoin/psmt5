@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2efeb">
+<meta name="description" content="评估黄金 EA 回测时，同时核对数据模式、点差佣金、最大回撤、保证金、交易次数和参数来源，别只看净利润。">
+
+<meta name="author" content="磐石量化研究团队">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://www.psmt5.com/articles/how-to-read-mt5-backtest/">
+<link rel="icon" type="image/png" href="https://www.psmt5.com/panshi-mark-v2.png">
+<link rel="apple-touch-icon" href="https://www.psmt5.com/panshi-mark-v2.png">
+<link rel="alternate" type="application/rss+xml" title="磐石量化文章" href="/rss.xml">
+<link rel="sitemap" href="/sitemap.xml">
+<link rel="manifest" href="/site.webmanifest">
+<title>MT5 黄金 EA 回测怎么看｜回撤、成本与样本外验证</title>
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="磐石量化">
+<meta property="og:title" content="MT5 黄金 EA 回测怎么看｜回撤、成本与样本外验证">
+<meta property="og:description" content="评估黄金 EA 回测时，同时核对数据模式、点差佣金、最大回撤、保证金、交易次数和参数来源，别只看净利润。">
+<meta property="og:url" content="https://www.psmt5.com/articles/how-to-read-mt5-backtest/">
+<meta property="og:image" content="https://www.psmt5.com/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MT5 黄金 EA 回测怎么看｜回撤、成本与样本外验证">
+<meta name="twitter:description" content="评估黄金 EA 回测时，同时核对数据模式、点差佣金、最大回撤、保证金、交易次数和参数来源，别只看净利润。">
+<meta name="twitter:image" content="https://www.psmt5.com/og-default.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/motion.css">
+<link rel="stylesheet" href="../../assets/legacy.css">
+<script defer src="../../assets/motion.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.psmt5.com/#organization", "name": "磐石量化", "alternateName": "Panshi Quant", "url": "https://www.psmt5.com/", "logo": "https://www.psmt5.com/panshi-mark-v2.png", "description": "磐石量化围绕黄金 XAUUSD 自动交易场景研究 MT5 策略：点金、观澜、御龙、逆龙。规则透明、风险先披露、不承诺收益。"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.psmt5.com/#website", "name": "磐石量化", "alternateName": "Panshi Quant", "url": "https://www.psmt5.com/", "inLanguage": "zh-CN", "publisher": {"@id": "https://www.psmt5.com/#organization"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.psmt5.com/"}, {"@type": "ListItem", "position": 2, "name": "知识文章", "item": "https://www.psmt5.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "MT5 黄金 EA 回测怎么看：别只看净利润", "item": "https://www.psmt5.com/articles/how-to-read-mt5-backtest/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MT5 黄金 EA 回测怎么看：别只看净利润", "description": "一份可信的 MT5 黄金 EA 回测应同时说明数据模式、点差、回撤、保证金、交易次数和参数来源。", "datePublished": "2026-08-06T00:00:00.000Z", "dateModified": "2026-11-23T00:00:00.000Z", "inLanguage": "zh-CN", "mainEntityOfPage": "https://www.psmt5.com/articles/how-to-read-mt5-backtest/", "author": {"@id": "https://www.psmt5.com/#organization"}, "publisher": {"@id": "https://www.psmt5.com/#organization"}}</script>
+<style>
+.lang-switch{display:inline-flex;align-items:center;min-height:36px;padding:5px 10px;border:1px solid currentColor;border-radius:4px;text-decoration:none;white-space:nowrap;font:600 12px/1.3 Arial,sans-serif}
+.main-nav .lang-switch{margin-left:8px}
+html[lang=en] .hero-title{font-size:clamp(34px,7vw,96px);overflow-wrap:anywhere}
+html[lang=en] .archive-banner{flex-wrap:wrap}html[lang=en] .archive-banner span{min-width:0;overflow-wrap:anywhere}html[lang=en] .archive-banner a{white-space:normal}
+html[lang=en] .table-scroll{display:block;max-width:100%;overflow-x:auto;contain:layout paint}html[lang=en] .table-scroll table{display:table;min-width:100%;width:max-content;overflow:visible}
+html[lang=en] .prose code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:820px){html[lang=en] .stats{grid-template-columns:repeat(2,minmax(0,1fr))}html[lang=en] .stat{min-width:0;padding:22px 12px 28px}html[lang=en] .stat-num{font-size:28px}html[lang=en] .stat-label{overflow-wrap:anywhere}}
+@media(max-width:760px){.main-nav .lang-switch{margin:8px 0}}
+</style><link rel="alternate" hreflang="zh-CN" href="https://www.psmt5.com/articles/how-to-read-mt5-backtest/"><link rel="alternate" hreflang="en" href="https://www.psmt5.com/en/articles/how-to-read-mt5-backtest/"><link rel="alternate" hreflang="x-default" href="https://www.psmt5.com/articles/how-to-read-mt5-backtest/"><meta name="keywords" content="MT5黄金EA回测怎么看,EA最大回撤怎么看,EA回测成本">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/locales.css">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.psmt5.com/zh-hant/articles/how-to-read-mt5-backtest/">
+<link rel="alternate" hreflang="ja" href="https://www.psmt5.com/ja/articles/how-to-read-mt5-backtest/">
+<link rel="alternate" hreflang="de" href="https://www.psmt5.com/de/articles/how-to-read-mt5-backtest/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.psmt5.com/pt-br/articles/how-to-read-mt5-backtest/">
+<link rel="alternate" hreflang="es" href="https://www.psmt5.com/es/articles/how-to-read-mt5-backtest/"><link rel="stylesheet" href="/assets/zos-ads.css?v=telegram-20261202">
+<script defer src="/assets/zos-ads-data.js?v=telegram-20261202"></script>
+<script defer src="/assets/zos-ads.js?v=telegram-20261202"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../../"><span class="brand-seal"><img src="../../assets/panshi-mark-v2.png" alt="磐石"></span>
+<span><span class="brand-name">磐石量化</span><br><span class="brand-sub">Panshi Quant · Research Ledger</span></span></a>
+<nav class="main-nav" id="mainNav"><a class="" href="../../products/"><span class="n">01</span>产品</a><a class="ea-nav" href="/ea-directory/">EA资料库</a><a class="trial-nav" href="/free-trial/"><span class="n">✦</span>免费试用</a><a class="" href="../../download/"><span class="n">02</span>下载</a><a class="" href="../../research/"><span class="n">03</span>研究</a><a class="" href="../../about/"><span class="n">04</span>关于</a><a class="" href="../../contact/"><span class="n">05</span>联系</a><a class="lang-switch" href="/en/articles/how-to-read-mt5-backtest/" lang="en" onclick="try{localStorage.setItem('psmt5-language','en')}catch(e){}">English</a></nav>
+<button class="nav-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">目录 +</button>
+</div></header>
+<aside aria-label="全系列 EA · 免费试用 7 天" class="zos-ad-top" data-locale="zh-CN" data-zos-ad-top=""><div class="wrap"><div class="zos-ad-top__panel"><div class="zos-ad-top__title"><p class="zos-ad-top__eyebrow">MT5 / XAUUSD / 7 DAYS</p><p class="zos-ad-top__headline" data-ad-title="">全系列 EA · 免费试用 7 天</p></div><div class="zos-ad-top__detail"><p data-ad-body="">发送「7 天试用 + EA 名称」至 @Fanfans555. 产品的信号、下单方式与仓位风险不同。每款先阅读详情，再决定是否开启试用。</p><div class="zos-ad-top__actions"><a class="zos-ad-top__copy" href="https://t.me/Fanfans555" rel="noopener noreferrer" target="_blank">打开 Telegram：@Fanfans555</a><a class="zos-ad-top__report" href="/free-trial/">查看可试用产品</a></div><p class="zos-ad-top__risk">历史记录不代表未来收益；杠杆交易可能损失全部资金。</p><p aria-live="polite" class="zos-ad-status" role="status"></p></div></div></div></aside>
+<main>
+<section class="page-head"><div class="wrap">
+<div class="kicker">ARTICLES / 知识文章</div>
+<h1>MT5 黄金 EA 回测怎么看：别只看净利润</h1>
+
+
+</div></section>
+<section class="sec"><div class="wrap">
+
+<div class="prose">
+<div>
+<p>评估一份 MT5 黄金 EA 回测，先看能否复现测试，再看亏损期间账户能否承受，最后才看净利润。请同时核对测试区间、报价数据、交易成本、最大净值回撤、保证金占用和参数选择过程；缺一项都可能改变结论。</p>
+<p><small>内容核对：2026-11-23。以下是检查方法，不是磐石产品的回测成绩或收益承诺。</small></p>
+<h2>一份黄金 EA 回测需要交代哪些测试条件？</h2>
+<p>至少保留 EA 版本与参数文件、XAUUSD 品种及券商数据源、周期、起止日期、初始资金、杠杆、测试模式和交易成本。不同券商的合约规格、点差、佣金和隔夜费会改变结果；若缺少这些信息，别人无法按相同条件复测。</p>
+<ul><li><strong>数据与模式：</strong>注明使用真实 Tick、生成的每个 Tick，还是 1 分钟 OHLC，并记录缺失历史数据的情况。</li><li><strong>执行与成本：</strong>记录点差、佣金、隔夜费和挂单/止损的处理方式；不要把历史均值当成未来每笔订单的固定滑点。</li><li><strong>版本与参数：</strong>保存 EX5 版本、参数组和测试报告。参数若经多轮筛选，应写明筛选区间。</li></ul>
+<p>MT5 各测试模式与前推测试的操作说明见 <a href="https://www.metatrader5.com/zh/terminal/help/algotrading/testing" rel="noopener">MetaTrader 5 策略测试器文档</a>。本文的检查项应随实际终端版本和券商数据复核。</p>
+<h2>真实 Tick 一定比 1 分钟 OHLC 更可信吗？</h2>
+<p>真实 Tick 能更细地表示历史报价变化，但仍取决于数据质量和覆盖范围。若 EA 的入场、止损或挂单顺序受同一分钟内价格路径影响，用 1 分钟 OHLC 可能掩盖差异；可以对同一参数分别运行两种模式，记录交易数、回撤及成交差别。</p>
+<h2>最大净值回撤与余额回撤为什么要分开看？</h2>
+<p>余额只在交易平仓后变化，净值还反映未平仓浮动盈亏。长期持仓或逐级扩大仓位的 EA，余额曲线可能看起来平稳，但账户期间的浮亏和保证金压力很高。请同时查看最大净值回撤、最低保证金水平、最大持仓手数和最差连续亏损区间。</p>
+<p>尤其要核对 <a href="/products/nilong/">逆龙的反向倍增</a>和 <a href="/products/yulong/">御龙的倍率链</a>在测试中的最大级数与实际敞口。达到预设级数上限也不代表现有持仓的亏损停止。</p>
+<h2>怎样做样本外验证，避免参数只适合过去？</h2>
+<p>先用一段历史数据选择参数，再用未参与选择的后续区间检验同一参数。把两个区间的交易次数、净值回撤和成本敏感性并排比较。若每次换一段时间就必须大幅改参数，结果不能作为稳定性证据。前推测试是 MT5 可用的一种方法，但通过前推测试也不保证未来盈利。</p>
+<h2>交易成本和保证金怎样做压力测试？</h2>
+<p>在合理的券商条件范围内提高点差与佣金假设，检查结果是否发生根本变化；对可能跳价的时段单独核对模拟盘执行记录。降低杠杆、提高所需保证金时，观察最大仓位是否仍能维持。MT5 报告不能替代真实流动性，具体差异参见 <a href="/articles/xauusd-spread-slippage/">黄金 EA 点差与滑点</a>。</p>
+<h2>看报告时先检查哪六项？</h2>
+<ol><li>EA 文件、参数与测试区间能否复现；</li><li>历史报价与测试模式是否适合该执行规则；</li><li>点差、佣金和隔夜费是否记录；</li><li>最大净值回撤、最低保证金水平和最大手数；</li><li>交易数量、盈亏分布及最长持仓时间；</li><li>样本外和模拟盘的行为是否与回测一致。</li></ol>
+<p>准备选择产品时，回到 <a href="/products/">四款黄金 MT5 产品比较</a>核对信号与下单方式，并阅读 <a href="/risk/">风险披露</a>。本文仅提供判断方法，不是投资建议。</p>
+</div>
+</div></div></section>
+</main><footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-brand">磐石量化<small>XAUUSD · MT5 EA Research</small></div></div>
+<div class="foot-col"><h4>主打策略</h4>
+<a href="../../products/dianjin/">磐石·点金</a>
+<a href="../../products/guanlan/">磐石·观澜</a>
+<a href="../../products/yulong/">磐石·御龙</a>
+<a href="../../products/nilong/">磐石·逆龙</a></div>
+<div class="foot-col"><h4>资源</h4>
+<a href="../../download/">下载中心</a>
+<a href="../../research/">研究中心</a>
+<a href="../../articles/">知识文章</a>
+<a href="../../risk/">风险披露</a></div>
+<div class="foot-col"><h4>公司</h4>
+<a href="../../about/">关于磐石</a>
+<a href="../../contact/">联系咨询</a></div>
+</div>
+<div class="foot-base"><span>© 2026 磐石量化 · 先定义边界，再讨论表现</span>
+<span>本站内容不构成投资建议 · 回测与模拟结果不代表未来表现</span></div>
+</div></footer><nav class="locale-footer" aria-label="Languages"><div class="wrap"><a href="/articles/how-to-read-mt5-backtest/" lang="zh-CN" aria-current="page">简体中文</a> <a href="/en/articles/how-to-read-mt5-backtest/" lang="en">English</a> <a href="/zh-hant/articles/how-to-read-mt5-backtest/" lang="zh-Hant">繁體中文</a> <a href="/ja/articles/how-to-read-mt5-backtest/" lang="ja">日本語</a> <a href="/de/articles/how-to-read-mt5-backtest/" lang="de">Deutsch</a> <a href="/pt-br/articles/how-to-read-mt5-backtest/" lang="pt-BR">Português (Brasil)</a> <a href="/es/articles/how-to-read-mt5-backtest/" lang="es">Español</a></div></nav>
+<div class="ticker"><div class="ticker-inner"><span class="up" id="tickMode">CONNECTING · 行情连接中</span><span data-sym="XAU" data-dec="2">XAUUSD <b>--</b> <i></i></span><span data-sym="XAG" data-dec="3">XAGUSD <b>--</b> <i></i></span><span data-sym="EURUSD" data-dec="4">EURUSD <b>--</b> <i></i></span><span data-sym="GBPUSD" data-dec="4">GBPUSD <b>--</b> <i></i></span><span data-sym="USDJPY" data-dec="2">USDJPY <b>--</b> <i></i></span><span data-sym="BTC" data-dec="1">BTCUSDT <b>--</b> <i></i></span><span data-sym="ETH" data-dec="2">ETHUSDT <b>--</b> <i></i></span><span data-sym="SOL" data-dec="2">SOLUSDT <b>--</b> <i></i></span><span class="up" id="tickMode">CONNECTING · 行情连接中</span><span data-sym="XAU" data-dec="2">XAUUSD <b>--</b> <i></i></span><span data-sym="XAG" data-dec="3">XAGUSD <b>--</b> <i></i></span><span data-sym="EURUSD" data-dec="4">EURUSD <b>--</b> <i></i></span><span data-sym="GBPUSD" data-dec="4">GBPUSD <b>--</b> <i></i></span><span data-sym="USDJPY" data-dec="2">USDJPY <b>--</b> <i></i></span><span data-sym="BTC" data-dec="1">BTCUSDT <b>--</b> <i></i></span><span data-sym="ETH" data-dec="2">ETHUSDT <b>--</b> <i></i></span><span data-sym="SOL" data-dec="2">SOLUSDT <b>--</b> <i></i></span></div><span style="padding:0 12px 0 2px" id="tickClock"></span><span style="padding:0 14px 0 2px">PSMT5<span class="cursor"></span></span></div>
+<aside aria-label="全系列 EA · 免费试用 7 天" class="zos-ad-float" data-zos-ad-float="" hidden=""><div class="zos-ad-float__inner"><strong class="zos-ad-float__name">EA · 7 DAYS</strong><span class="zos-ad-float__message" data-ad-short="">先试 7 天， 再决定用哪款 EA。</span><a class="zos-ad-float__copy" href="https://t.me/Fanfans555" rel="noopener noreferrer" target="_blank">Telegram</a><a class="zos-ad-float__report" href="/free-trial/">查看可试用产品</a><button aria-label="关闭试用广告" class="zos-ad-float__close" data-ad-close="" type="button">×</button></div><p aria-live="polite" class="zos-ad-status" role="status"></p></aside>
+</body></html>
