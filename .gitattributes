@@ -1,0 +1,2 @@
+# Keep the published static snapshot byte-for-byte on every platform.
+www/** -text

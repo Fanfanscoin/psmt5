@@ -1,0 +1,13 @@
+{
+  "name": "磐石量化",
+  "short_name": "磐石量化",
+  "description": "专注黄金市场的 MT5 量化策略研发",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171a1d",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/panshi-mark-v2.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

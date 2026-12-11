@@ -1,0 +1,31 @@
+# 磐石量化（Panshi Quant）
+
+> 围绕黄金 XAUUSD 自动交易场景的 MT5 策略研究站。规则透明、证据完整、风险优先、表达克制；全站不承诺收益。
+
+## 语言版本
+- [简体中文](https://www.psmt5.com/)
+- [English](https://www.psmt5.com/en/)
+- [繁體中文](https://www.psmt5.com/zh-hant/)
+- [日本語](https://www.psmt5.com/ja/)
+- [Deutsch](https://www.psmt5.com/de/)
+- [Português (Brasil)](https://www.psmt5.com/pt-br/)
+- [Español](https://www.psmt5.com/es/)
+
+## 主打产品（MT5 / Windows）
+- [磐石·点金 V1.00](https://www.psmt5.com/products/dianjin/)：SMC 聪明钱结构入场与家族交易宿主；状态提交一次失败后永久阻断。授权产品码 panshi-hengshu。
+- [磐石·观澜 V1.00](https://www.psmt5.com/products/guanlan/)：通道候选交易面板，随家族授权赠送，手动提交。
+- [磐石·御龙 V8.31](https://www.psmt5.com/products/yulong/)：双向顺势、倍率链加仓与保护层系统；暂停新轮不停已有轮次管理。
+- [磐石·逆龙 V1.00](https://www.psmt5.com/products/nilong/)：单仓实体突破，亏损反向倍增，默认 0.05 手 / 2 倍 / 最多 8 级，无网格补仓。
+
+## 关键页面
+- [产品获取与安装](https://www.psmt5.com/download/)：四款产品的版本、安装前检查和联系获取方式；当前无公开 ZIP 直连。
+- [联系咨询](https://www.psmt5.com/contact/)：微信与 Telegram 均可联系 Fanfans555；广告试用请使用 Telegram。
+- [风险披露](https://www.psmt5.com/risk/)：八条完整风险条款，评估产品前必读。
+- [研究中心](https://www.psmt5.com/research/)：Basket 生命周期、已实现盈亏、执行质量统计口径。
+- [知识文章](https://www.psmt5.com/articles/)：MT5 EA 入门、回测方法、点差滑点。
+- [实盘看板](https://kan.psmt5.com/)：账户数据云端展示。
+- [代理登入](https://mt5.psmt5.com/partner/agents)
+
+## 事实口径
+- 所有策略基于 MetaTrader 5；回测与模拟结果不代表未来表现。
+- 不提供统一推荐手数；不承诺任何收益；不提供投资建议。

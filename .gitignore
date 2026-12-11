@@ -1,0 +1,10 @@
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.tar.gz
+*.zip
+__pycache__/
+.local/
