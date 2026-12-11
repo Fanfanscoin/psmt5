@@ -1,0 +1,24 @@
+.locale-footer{border-top:1px solid rgba(11,11,11,.16);padding:18px 0 54px;background:#f2efeb}
+.locale-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.locale-footer a{font:12px/1.5 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.locale-footer a[aria-current=page]{font-weight:700;text-decoration:none}
+.locale-page .page-head h1{overflow-wrap:anywhere}
+.locale-page .locale-content{max-width:920px;margin:0 auto;padding:44px 32px}
+.locale-page .locale-content h2{font-size:clamp(23px,3vw,32px);margin:32px 0 12px}
+.locale-page .locale-content h2:first-child{margin-top:0}
+.locale-page .locale-content p{margin:0 0 15px;color:rgba(11,11,11,.75)}
+.locale-page .locale-content a:not(.btn){text-decoration:underline;text-underline-offset:3px}
+.locale-page .locale-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.locale-page .locale-card{border:1px solid rgba(11,11,11,.18);padding:20px;min-width:0}
+.locale-page .locale-card h3{font-size:19px;margin-bottom:8px;overflow-wrap:anywhere}
+.locale-page .locale-card p{margin-bottom:10px}
+.locale-page .locale-note{border-left:3px solid #8a6d14;background:#eae5dc;padding:18px 20px;margin:26px 0}
+.locale-page .locale-note p:last-child{margin-bottom:0}
+.locale-page .locale-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.locale-page .locale-actions a{display:inline-block;border:1px solid #0b0b0b;padding:10px 16px;font:600 12px/1.5 Arial,sans-serif;text-decoration:none!important}
+.locale-page .locale-actions a:hover{background:#0b0b0b;color:#f2efeb}
+.locale-page .locale-meta{font:12px/1.5 Arial,sans-serif;color:rgba(11,11,11,.62);margin-top:14px}
+.locale-page .contact-id{font:700 21px/1.4 Arial,sans-serif;overflow-wrap:anywhere;color:#0b0b0b}
+.locale-page .foot-col{min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){.locale-page .locale-grid{grid-template-columns:1fr}.locale-page .locale-content{padding:32px 20px}.locale-footer{padding-bottom:46px}}
+@media(max-width:600px){.locale-page .foot-grid{grid-template-columns:1fr;gap:24px}.locale-page .site-foot{padding:32px 0}}

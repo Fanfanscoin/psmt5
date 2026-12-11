@@ -1,0 +1,26 @@
+.zos-page{padding-bottom:72px}
+.zos-page .zos-page__lead{max-width:860px;font-size:clamp(16px,1.8vw,19px);line-height:1.85}
+.zos-page__content{max-width:930px}
+.zos-page__content h2{margin:42px 0 12px;font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(23px,2.6vw,31px);line-height:1.4}
+.zos-page__content p,.zos-page__content li{font-size:15px;line-height:1.85}
+.zos-page__content p{margin:0 0 16px}
+.zos-page__content a{color:var(--gold-deep,#8a6d14);text-decoration:underline;text-underline-offset:3px}
+.zos-page__links{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0 0}
+.zos-page__links a{display:inline-flex;align-items:center;min-height:42px;padding:9px 15px;border:1px solid #151917;color:#151917;text-decoration:none;font-size:13px;font-weight:700}
+.zos-page__links a:first-child{background:#151917;color:#f2efeb}
+.zos-page__links a:hover{background:#d9b94e;border-color:#d9b94e;color:#151917}
+.zos-page__note{margin:27px 0;padding:16px 20px;border-left:3px solid #c9a227;background:#eae5dc;color:#333}
+.zos-page__risk{margin:30px 0;padding:20px 24px;border-top:2px solid #151917;border-bottom:1px solid #151917}
+.zos-page__risk h2{margin-top:0}
+.zos-table-wrap{max-width:100%;overflow-x:auto;margin:18px 0 24px}
+.zos-table{width:100%;min-width:610px;border-collapse:collapse;font-size:13px;text-align:left}
+.zos-table th{background:#151917;color:#f2efeb;font-weight:700}
+.zos-table th,.zos-table td{padding:11px 13px;border-bottom:1px solid #d3cec4;vertical-align:top}
+.zos-table tr:nth-child(even) td{background:#eae5dc}
+.zos-page__meta{margin-top:12px;color:var(--ink-3,#666);font:11px/1.5 "JetBrains Mono",monospace}
+.zos-product-promo{padding:28px 0 38px;border-top:1px solid #c8c1b6}
+.zos-product-promo__box{padding:28px 32px;background:#eae5dc;border-left:4px solid #c9a227}
+.zos-product-promo__box h2{margin:0 0 9px;font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(24px,2.8vw,34px)}
+.zos-product-promo__box p{margin:0;max-width:760px;line-height:1.75}
+.zos-product-promo__box a{display:inline-block;margin:16px 16px 0 0;color:#151917;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:680px){.zos-page__content p,.zos-page__content li{font-size:14px}.zos-product-promo__box{padding:22px}.zos-table{min-width:540px}}

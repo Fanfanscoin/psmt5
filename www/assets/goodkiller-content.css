@@ -1,0 +1,21 @@
+.gk-page .zos-page__content{max-width:1080px}
+.gk-page .zos-page__content>section p{max-width:900px}
+.gk-lead{max-width:900px;font-size:clamp(16px,1.8vw,19px);line-height:1.85}
+.gk-figure{margin:26px 0 36px;padding:12px;background:#111b28;border:1px solid #344657}
+.gk-figure a{display:block;overflow:hidden;background:#0d1928}
+.gk-figure img{display:block;width:100%;height:auto}
+.gk-figure figcaption{padding:12px 4px 2px;color:#d7e4ea;font-size:12px;line-height:1.6}
+.gk-gallery{display:grid;gap:16px}
+.gk-gallery .gk-figure{margin:5px 0}
+.gk-cta{margin:28px 0;padding:24px 28px;border-left:4px solid #55c8dc;background:#101d2a;color:#e7f4f5}
+.gk-cta strong{display:block;color:#66d6e7;font:700 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em}
+.gk-cta p{margin:8px 0 0!important;color:#e7f4f5}
+.gk-product-promo{padding:28px 0 38px;border-top:1px solid #c8c1b6}
+.gk-product-promo__box{padding:28px 32px;background:#101d2a;border-left:4px solid #57cbde;color:#edf8fa}
+.gk-product-promo__box .kicker{color:#6ad5e5}
+.gk-product-promo__box h2{margin:8px 0 10px;color:#fff;font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(25px,3vw,37px)}
+.gk-product-promo__box p{max-width:850px;line-height:1.75}
+.gk-product-promo__links{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.gk-product-promo__links a{display:inline-flex;align-items:center;min-height:42px;padding:10px 15px;border:1px solid #78cfda;color:#e8faff;text-decoration:none;font-size:13px;font-weight:700}
+.gk-product-promo__links a:hover{background:#57cbde;color:#101d2a}
+@media(max-width:680px){.gk-figure{margin-inline:-10px;padding:7px}.gk-figure figcaption{padding:10px 7px}.gk-product-promo__box{padding:22px}.gk-cta{padding:20px}}

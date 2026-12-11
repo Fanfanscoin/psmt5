@@ -1,0 +1,33 @@
+.zos-ad-top,.zos-ad-float{font-family:Arial,"Microsoft YaHei",sans-serif}
+.zos-ad-top{padding:18px 0 10px;scroll-margin-top:78px}
+.zos-ad-top .zos-ad-top__panel{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:18px 34px;align-items:center;position:relative;overflow:hidden;padding:27px 34px;background:#151917;color:#f4f0e8;border:1px solid #41402f;box-shadow:0 12px 28px rgba(11,11,11,.08)}
+.zos-ad-top__panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 79% 0,rgba(201,162,39,.14),transparent 38%)}
+.zos-ad-top__title,.zos-ad-top__detail{position:relative}
+.zos-ad-top__eyebrow{margin:0 0 11px;color:#d9b94e;font:600 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.1em}
+.zos-ad-top__headline{margin:0;color:#f4f0e8;font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(27px,2.8vw,37px);line-height:1.35;font-weight:900;letter-spacing:-.025em}
+.zos-ad-top__detail>p:first-child{margin:0 0 15px;color:#e0ded4;font-size:14px;line-height:1.75}
+.zos-ad-top__actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.zos-ad-top__copy,.zos-ad-float__copy{border:1px solid #d9b94e;background:#d9b94e;color:#161915;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.zos-ad-top__copy{min-height:42px;padding:9px 15px;font-size:12px}
+.zos-ad-top__copy:hover,.zos-ad-float__copy:hover{background:#f0d677}
+.zos-ad-top__report{color:#f4f0e8;text-decoration:none;border-bottom:1px solid #d9b94e;font-size:12px;padding:6px 0}
+.zos-ad-top__report:hover{color:#d9b94e}
+.zos-ad-top__risk{margin:13px 0 0;color:#aaa99f;font-size:11px;line-height:1.5}
+.zos-ad-status{min-height:0;margin:5px 0 0;color:#d9b94e;font-size:11px}
+.zos-ad-status:empty{display:none}
+.zos-ad-top button:focus-visible,.zos-ad-top a:focus-visible,.zos-ad-float button:focus-visible,.zos-ad-float a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.zos-ad-float[hidden]{display:none!important}
+.zos-ad-float{position:fixed;bottom:34px;left:0;right:0;z-index:59;background:#171a18;color:#f4f0e8;border-top:1px solid #d9b94e;box-shadow:0 -9px 25px rgba(0,0,0,.18)}
+.zos-ad-float--no-ticker{bottom:0}
+.zos-ad-float__inner{display:flex;align-items:center;gap:16px;max-width:1180px;min-height:62px;margin:auto;padding:8px 32px}
+.zos-ad-float__name{flex:none;color:#d9b94e;font-family:"Noto Serif SC",Georgia,serif;font-size:16px;font-weight:900;white-space:nowrap}
+.zos-ad-float__message{flex:1;min-width:0;font-size:12px;line-height:1.45}
+.zos-ad-float__copy{flex:none;min-height:34px;padding:7px 12px;font-size:11px;white-space:nowrap}
+.zos-ad-float__report{flex:none;color:#f4f0e8;text-decoration:none;border-bottom:1px solid #d9b94e;font-size:11px;white-space:nowrap}
+.zos-ad-float__close{flex:none;width:25px;height:28px;padding:0;border:0;background:transparent;color:#b3b1a8;font:23px/1 Arial,sans-serif;cursor:pointer}
+.zos-ad-float__close:hover{color:#fff}
+.zos-ad-float>.zos-ad-status{position:absolute;right:30px;bottom:100%;margin:0;padding:8px 11px;background:#d9b94e;color:#161915}
+@media(max-width:760px){.zos-ad-top .zos-ad-top__panel{display:block;padding:25px}.zos-ad-top__headline{font-size:clamp(26px,6vw,34px)}.zos-ad-top__detail>p:first-child{margin-top:14px}.zos-ad-float__inner{gap:9px;padding:8px 16px}.zos-ad-float__name{font-size:13px}.zos-ad-float__message{font-size:11px}.zos-ad-float__report{display:none}.zos-ad-float__copy{padding:7px 9px}}
+@media(max-width:480px){.zos-ad-top{padding:12px 0 5px}.zos-ad-top .zos-ad-top__panel{padding:23px 20px}.zos-ad-top__actions{gap:11px}.zos-ad-top__copy{padding:9px 11px}.zos-ad-float__inner{gap:8px;min-height:58px;padding:7px 12px}.zos-ad-float__name{font-size:12px}.zos-ad-float__message{font-size:0}.zos-ad-float__message:after{content:"Telegram: @Fanfans555";font-size:10px;white-space:nowrap}.zos-ad-float__copy{font-size:10px;padding:7px}.zos-ad-float__close{width:20px;font-size:19px}}
+@media(max-width:340px){.zos-ad-float__message:after{content:"Fanfans555"}}
+@media(prefers-reduced-motion:reduce){.zos-ad-top,.zos-ad-float{scroll-behavior:auto}}
