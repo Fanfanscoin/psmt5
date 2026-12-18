@@ -7,7 +7,7 @@ This public repository tracks the current static website for **Panshi Quant**. I
 - Product and risk information: https://www.psmt5.com/products/ and https://www.psmt5.com/risk/
 - Contact for the trial: Telegram [@Fanfans555](https://t.me/Fanfans555)
 
-The website has Chinese, English, Traditional Chinese, Japanese, German, Brazilian Portuguese, and Spanish pages. The `www/` directory contains the static release verified on **2026-12-17**. Its sitemap listed 499 indexable URLs at that time. The repository-specific `www/README.md` describes this snapshot; the served HTML and assets match the verified release. A sitemap entry does not prove Google indexing or ranking.
+The website has Chinese, English, Traditional Chinese, Japanese, German, Brazilian Portuguese, and Spanish pages. The `www/` directory contains the static release verified on **2026-12-18**. Its sitemap listed 513 indexable URLs at that time. The repository-specific `www/README.md` describes this snapshot; the served HTML and assets match the verified release. A sitemap entry does not prove Google indexing or ranking.
 
 The third-party EA research directory identifies its sources and keeps source-note detail pages out of the search index. Those EAs are not Panshi trial products. Screenshots and historical results on the website are presented with evidence limits; no EA guarantees a return.
 
